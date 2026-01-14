@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}BookWise - İletişim{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 data-aos="fade-up">
+            <i class="bi bi-envelope-heart"></i> İletişim
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="100">
+            Bizimle iletişime geçin, size yardımcı olmaktan mutluluk duyarız
+        </p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Info -->
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="pe-lg-4">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px;">
+                        Bize Ulaşın
+                    </h2>
+                    <p class="text-muted mb-4">
+                        Sorularınız, önerileriniz veya geri bildirimleriniz için bizimle iletişime geçebilirsiniz.
+                    </p>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div style="width: 60px; height: 60px; background: var(--gradient-1); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-geo-alt-fill text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="mb-1">Adres</h5>
+                            <p class="text-muted mb-0">İstanbul, Türkiye</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div style="width: 60px; height: 60px; background: var(--gradient-2); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-envelope-fill text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="mb-1">E-posta</h5>
+                            <p class="text-muted mb-0">info@bookwise.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-telephone-fill text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="mb-1">Telefon</h5>
+                            <p class="text-muted mb-0">+90 (212) 123 45 67</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-5">
+                        <h5 class="mb-3">Sosyal Medya</h5>
+                        <div class="d-flex gap-2">
+                            <a href="#" class="btn btn-outline-dark rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-primary rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-info rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-twitter"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-danger rounded-circle" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="bg-white p-5 rounded-4 shadow-lg">
+                    <h3 class="mb-4" style="font-family: 'Playfair Display', serif;">Mesaj Gönderin</h3>
+                    <form>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Adınız</label>
+                                <input type="text" class="form-control" placeholder="Adınızı girin" style="border-radius: 10px; padding: 12px 15px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">E-posta</label>
+                                <input type="email" class="form-control" placeholder="E-posta adresiniz" style="border-radius: 10px; padding: 12px 15px;">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Konu</label>
+                                <input type="text" class="form-control" placeholder="Mesaj konusu" style="border-radius: 10px; padding: 12px 15px;">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Mesajınız</label>
+                                <textarea class="form-control" rows="5" placeholder="Mesajınızı yazın..." style="border-radius: 10px; padding: 12px 15px;"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn w-100 py-3" style="background: var(--gradient-1); color: white; border-radius: 10px; font-weight: 600;">
+                                    <i class="bi bi-send me-2"></i>Gönder
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="bi bi-question-circle"></i> Sık Sorulan Sorular
+            </h2>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm" data-aos="fade-up">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Kitap önerileri nasıl çalışıyor?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                BookWise, Collaborative Filtering (İşbirlikçi Filtreleme) algoritması kullanır. Bu algoritma, benzer okuma alışkanlıklarına sahip kullanıcıların tercihlerini analiz ederek size uygun kitaplar önerir.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Hangi kitaplar için öneri alabilirim?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Veri setimizde 270,000'den fazla kitap bulunmaktadır. Özellikle popüler ve çok değerlendirilen kitaplar için daha doğru öneriler alırsınız.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Öneriler ne kadar doğru?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Cosine Similarity (Kosinüs Benzerliği) metriği kullanılarak hesaplanan öneriler, 1 milyondan fazla değerlendirme verisi üzerinden eğitilmiştir ve yüksek doğruluk oranına sahiptir.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

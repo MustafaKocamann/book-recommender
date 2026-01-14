@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}BookWise - En Popüler Kitaplar{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 hero-content" data-aos="fade-right">
+                <h1 class="hero-title">
+                    Mükemmel Kitabınızı <br>Keşfedin 📚
+                </h1>
+                <p class="hero-subtitle">
+                    Yapay zeka destekli öneri sistemimiz ile size özel kitap önerileri alın. 
+                    Binlerce kitap arasından tam size göre olanı bulun.
+                </p>
+                <a href="/recommend" class="btn btn-light btn-lg mt-4 px-5 py-3" style="border-radius: 15px; font-weight: 600;">
+                    <i class="bi bi-search-heart me-2"></i>Kitap Önerisi Al
+                </a>
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block" data-aos="fade-left">
+                <div class="floating">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Books" style="max-width: 300px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="0">
+                <div class="p-4">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">270K+</h2>
+                    <p class="text-muted mb-0">Kitap</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-4">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">1M+</h2>
+                    <p class="text-muted mb-0">Değerlendirme</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-4">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">278K+</h2>
+                    <p class="text-muted mb-0">Kullanıcı</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="p-4">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AI</h2>
+                    <p class="text-muted mb-0">Destekli Öneri</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Books Section -->
+<section class="popular-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="bi bi-fire text-danger"></i> En Popüler Kitaplar
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                En çok okunan ve en yüksek puan alan kitapları keşfedin
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            {% for i in range(book_name|length) %}
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ (i % 4) * 100 }}">
+                <div class="book-card">
+                    <div class="card-img-wrapper">
+                        <img src="{{ image[i] }}" alt="{{ book_name[i] }}" onerror="this.src='https://via.placeholder.com/150x200?text=No+Image'">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="book-title" title="{{ book_name[i] }}">{{ book_name[i] }}</h5>
+                        <p class="book-author">
+                            <i class="bi bi-person-fill"></i> {{ author[i] }}
+                        </p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="rating-badge">
+                                <i class="bi bi-star-fill"></i> {{ "%.1f"|format(rating[i]) }}
+                            </span>
+                        </div>
+                        <p class="votes mt-2">
+                            <i class="bi bi-people-fill"></i> {{ votes[i] }} değerlendirme
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: var(--gradient-1);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-white" data-aos="fade-right">
+                <h3 class="mb-3" style="font-family: 'Playfair Display', serif; font-size: 2rem;">
+                    Size Özel Kitap Önerileri Alın
+                </h3>
+                <p class="mb-0 opacity-75">
+                    Sevdiğiniz bir kitabı girin, yapay zekamız size benzer kitaplar önersin!
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0" data-aos="fade-left">
+                <a href="/recommend" class="btn btn-light btn-lg px-5 py-3" style="border-radius: 15px; font-weight: 600;">
+                    <i class="bi bi-magic me-2"></i>Hemen Dene
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

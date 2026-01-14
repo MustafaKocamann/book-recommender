@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}BookWise - Kitap Önerisi Al{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 data-aos="fade-up">
+            <i class="bi bi-search-heart"></i> Kitap Önerisi Al
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="100">
+            Sevdiğiniz bir kitabı yazın, size benzer kitaplar önerelim
+        </p>
+    </div>
+</section>
+
+<!-- Search Section -->
+<section class="search-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="search-card" data-aos="fade-up">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-robot" style="font-size: 3rem; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                        <h2 class="search-title">AI Kitap Öneri Sistemi</h2>
+                        <p class="search-subtitle">
+                            Collaborative filtering algoritması ile kişiselleştirilmiş öneriler
+                        </p>
+                    </div>
+                    
+                    <form action="/recommend_books" method="POST" class="search-form">
+                        <div class="row g-3">
+                            <div class="col-lg-8">
+                                <input type="text" 
+                                       class="form-control" 
+                                       name="user_input" 
+                                       placeholder="Kitap adı yazın... (örn: 1984, Harry Potter)"
+                                       required
+                                       autocomplete="off">
+                            </div>
+                            <div class="col-lg-4">
+                                <button type="submit" class="btn btn-search w-100">
+                                    <i class="bi bi-search me-2"></i>Öner
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-4 text-center">
+                        <small class="text-muted">
+                            <i class="bi bi-lightbulb me-1"></i>
+                            İpucu: Popüler kitaplar için daha iyi sonuçlar alırsınız
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Results Section -->
+{% if error %}
+<section class="pb-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="custom-alert" data-aos="fade-up">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    {{ error }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if data and data|length > 0 %}
+<section class="results-section">
+    <div class="container">
+        <h3 class="results-title text-center" data-aos="fade-up">
+            <i class="bi bi-magic"></i> 
+            "<span>{{ book_name }}</span>" kitabını sevdiyseniz, bunları da beğenebilirsiniz:
+        </h3>
+        
+        <div class="row g-4">
+            {% for book in data %}
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+                <div class="book-card">
+                    <div class="card-img-wrapper">
+                        <img src="{{ book.image }}" alt="{{ book.title }}" onerror="this.src='https://via.placeholder.com/150x200?text=No+Image'">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="book-title" title="{{ book.title }}">{{ book.title }}</h5>
+                        <p class="book-author">
+                            <i class="bi bi-person-fill"></i> {{ book.author }}
+                        </p>
+                        <span class="badge" style="background: var(--gradient-1); padding: 8px 15px; border-radius: 20px;">
+                            <i class="bi bi-heart-fill me-1"></i> Önerilen
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Try Again -->
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="/recommend" class="btn btn-outline-primary btn-lg px-5 py-3" style="border-radius: 15px; border-width: 2px;">
+                <i class="bi bi-arrow-repeat me-2"></i>Başka Kitap Dene
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Popular Searches -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h4 class="text-muted" data-aos="fade-up">
+                <i class="bi bi-fire text-danger"></i> Popüler Aramalar
+            </h4>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-2" data-aos="fade-up" data-aos-delay="100">
+            <form action="/recommend_books" method="POST" class="d-inline">
+                <input type="hidden" name="user_input" value="1984">
+                <button type="submit" class="btn btn-outline-secondary rounded-pill px-4">1984</button>
+            </form>
+            <form action="/recommend_books" method="POST" class="d-inline">
+                <input type="hidden" name="user_input" value="The Lovely Bones: A Novel">
+                <button type="submit" class="btn btn-outline-secondary rounded-pill px-4">The Lovely Bones</button>
+            </form>
+            <form action="/recommend_books" method="POST" class="d-inline">
+                <input type="hidden" name="user_input" value="The Da Vinci Code">
+                <button type="submit" class="btn btn-outline-secondary rounded-pill px-4">The Da Vinci Code</button>
+            </form>
+            <form action="/recommend_books" method="POST" class="d-inline">
+                <input type="hidden" name="user_input" value="A Painted House">
+                <button type="submit" class="btn btn-outline-secondary rounded-pill px-4">A Painted House</button>
+            </form>
+            <form action="/recommend_books" method="POST" class="d-inline">
+                <input type="hidden" name="user_input" value="Wild Animus">
+                <button type="submit" class="btn btn-outline-secondary rounded-pill px-4">Wild Animus</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
