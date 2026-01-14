@@ -41,7 +41,7 @@ BookWise, **Collaborative Filtering** (İşbirlikçi Filtreleme) ve **Popularity
 | 🔍 Kitap Önerisi | [/recommend](https://book-recommender-7yhj.onrender.com/recommend) |
 | 📧 İletişim | [/contact](https://book-recommender-7yhj.onrender.com/contact) |
 
-> ⚠️ **Not:** Ücretsiz Render planında site 15 dakika kullanılmazsa uyku moduna geçer. İlk ziyarette 30-50 saniye bekleyebilirsiniz.
+
 
 ---
 
